@@ -2,10 +2,11 @@ from typing import Callable
 
 import pygame
 
+from ui_style import ACCENT_COLOR, TEXT_COLOR, Fonts
+
 BG_COLOR = (40, 40, 40)
 BG_HOVER_COLOR = (70, 70, 70)
-BORDER_COLOR = (255, 215, 0)
-TEXT_COLOR = (255, 255, 255)
+BORDER_COLOR = ACCENT_COLOR
 PADDING = 10
 MARGIN = 16
 
@@ -13,8 +14,7 @@ MARGIN = 16
 class ResetButton:
     def __init__(self, go_to_menu: Callable[[], None]) -> None:
         self._go_to_menu = go_to_menu
-        font = pygame.font.SysFont(None, 26)
-        self._label = font.render("Menu (Esc)", True, TEXT_COLOR)
+        self._label = Fonts.create().small.render("Menu (Esc)", False, TEXT_COLOR)
         width = self._label.get_width() + PADDING * 2
         height = self._label.get_height() + PADDING * 2
         self.rect = pygame.Rect(MARGIN, MARGIN, width, height)

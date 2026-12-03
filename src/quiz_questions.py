@@ -17,104 +17,91 @@ class QuizQuestion:
 QUESTIONS_BY_HABITAT: dict[str, tuple[QuizQuestion, ...]] = {
     "Patrick": (
         QuizQuestion(
-            "What does Patrick like to eat?",
-            ("Sea Urchins", "Fish", "Shrimp", "Rocks"),
-            correct_index=0,
-        ),
-        QuizQuestion(
-            "What environment does Patrick like to live in?",
-            ("Private Jet", "Mud", "Underwater Volcano", "Pineapple"),
-            correct_index=1,
-        ),
-        QuizQuestion(
-            "Why does Patrick like kelp in his environment?",
+            "Sea urchins helped grow the starfish population. How else could "
+            "it increase the biodiversity of the ocean? It:",
             (
-                "Sea urchins eat kelp and Patrick eats sea urchins",
-                "Patrick likes to use the kelp as a blanket when he is cold",
-                "Kelp attracts fish for Patrick to play with",
-                "Patrick likes to play in the kelp",
-            ),
-            correct_index=0,
-        ),
-    ),
-    "SpongeBob": (
-        QuizQuestion(
-            "Why does SpongeBob like coral in his environment?",
-            (
-                "Coral is colorful and gives SpongeBob a place to blend in and hide",
-                "SpongeBob likes to eat coral",
-                "SpongeBob likes to play with the coral",
-                "SpongeBob eats fish that hide in the coral",
-            ),
-            correct_index=0,
-        ),
-        QuizQuestion(
-            "Why does SpongeBob like rocks and shells in his environment?",
-            (
-                "SpongeBob eats rocks and shells",
-                "SpongeBob likes to play with shells and kick rocks",
-                "SpongeBob attaches to hard objects like rocks and shells",
-                "SpongeBob throws the rocks at predators and uses the shells as a shield",
+                "Keeps the tourists away with sharp objects",
+                "Decreases the starfish population and creates unbalance in "
+                "the food chain",
+                "Decreases the kelp plot that predators use to hide and "
+                "scope out their prey, providing the ability for fish and "
+                "other small animals to flourish",
+                "Adds more colors for the fish to see",
             ),
             correct_index=2,
         ),
     ),
+    "SpongeBob": (
+        QuizQuestion(
+            "Why was the coral important for the sea sponges' environment?",
+            (
+                "The coral provides a space for predators to live in. This "
+                "led to an increased predator population, and an "
+                "imbalanced habitat.",
+                "The coral provided a space for many types of creatures to "
+                "live and increased the biodiversity of the ocean. This led "
+                "to a more balanced and healthier ecosystem.",
+                "The coral acted as a source of food for the ocean "
+                "creatures. This led to all the animals growing in "
+                "population and all the coral being eaten.",
+                "The coral gives SpongeBob a place to party and have "
+                "friends over.",
+            ),
+            correct_index=1,
+        ),
+    ),
     "Mr. Krabs": (
         QuizQuestion(
-            "What does Krabs like to eat?",
+            "What does Mr. Krabs like to eat?",
             ("Fish", "Kelp", "Rocks", "Jellyfish"),
             correct_index=0,
         ),
         QuizQuestion(
             "Why does Mr. Krabs like clams?",
             (
-                "Because crabs eats clams",
+                "Crabs eat clams for food",
                 "Clams eat crabs",
-                "Because clams eat fish and crabs doesn't like fish",
-                "Because clams don't interact with crabs",
+                "Clams only eat fish",
+                "Clams stay far away from crabs",
             ),
             correct_index=0,
         ),
         QuizQuestion(
-            "What does mud do for Krabs?",
+            "Why does Mr. Krabs like mud?",
             (
-                "Because mud is comfy for crabs",
-                "Because mud has a lot of bugs",
-                "Because mud isn't normally in his home",
-                "Because mud makes him a lot of money",
+                "Mud is a comfy place for crabs to rest",
+                "Mud is full of bugs to eat",
+                "Mud is somewhere crabs avoid",
+                "Mud helps crabs make money",
             ),
             correct_index=0,
         ),
         QuizQuestion(
-            "Why does Krabs like fish?",
+            "Why does Mr. Krabs like fish?",
             (
-                "Crabs eats fish",
-                "Fish clean environment for the crabs",
+                "Crabs eat fish",
+                "Fish help keep the water clean for crabs",
                 "Fish eat crabs",
-                "Crabs don't need fish",
+                "Crabs can live just fine without fish",
             ),
             correct_index=0,
         ),
     ),
     "Squidward": (
         QuizQuestion(
-            "Why is coral helpful for Squidward's environment?",
+            "Adding coral to an octopus environment gives it places to hide "
+            "and blend into; how does that help increase biodiversity in "
+            "the ocean?",
             (
-                "Squidward likes to play in the coral",
-                "Squidward uses the multiple colors of the coral to blend in and hide",
-                "Squidward likes to eat coral",
-                "Squidward does not like coral",
+                "It will decrease biodiversity because coral will take up "
+                "too much space for anything else to survive",
+                "Octopi will go extinct because they'll stay hidden and get "
+                "no sunlight",
+                "The octopi population will rise again, evening out its "
+                "prey population and providing for its predators",
+                "It makes for a good party trick",
             ),
-            correct_index=1,
-        ),
-        QuizQuestion(
-            "What do clams do for Squidward?",
-            (
-                "By eating clams, Squidward gets nutrients that help him grow and have energy",
-                "Clams clamp down on Squidward's arms and prevent him from moving around",
-                "Clams are fun for Squidward to throw",
-            ),
-            correct_index=0,
+            correct_index=2,
         ),
     ),
     "Sandy": (

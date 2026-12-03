@@ -31,7 +31,7 @@ STATUE_TAGS: dict[str, list[str]] = {
     # Patrick + Mr. Krabs
     "ROCKS_WITH_MUD": [],
     # Mr. Krabs
-    "FISH": [],
+    "FISH": ["10A8C3BE"],
     "CRAB": [],
 }
 

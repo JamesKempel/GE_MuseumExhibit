@@ -58,7 +58,7 @@ def _placement(statue: str, need: str, *slots: tuple[int, int]) -> StatuePlaceme
 SPONGEBOB = Habitat(
     environment="spongebob_house",
     name="SpongeBob",
-    blurb="A sea sponge never wanders far from something solid.",
+    blurb="SpongeBob is a Sea Sponge! He likes to attach to hard objects and blend in with colorful environments!",
     background_path=sprites.SPONGEBOB_HOUSE_BACKGROUND["path"],
     character_paths=(
         sprites.SPONGEBOB_FRAME_1["path"],
@@ -100,7 +100,7 @@ SANDY = Habitat(
 SQUIDWARD = Habitat(
     environment="squidward_house",
     name="Squidward",
-    blurb="An octopus cracks open dinner, then hides to eat it.",
+    blurb="Squidward is an octopus! He likes to blend in with colorful environments and breaks open his meals before hiding to eat them in the rocks.",
     background_path=sprites.SQUIDWARD_HOUSE_BACKGROUND["path"],
     character_paths=(
         sprites.SQUIDWARD_FRAME_1["path"],
@@ -122,8 +122,7 @@ MR_KRABS = Habitat(
     environment="mr_krabs",
     name="Mr. Krabs",
     blurb="Crabs dine with friends, down in the mud.",
-    # Placeholder until Mr. Krabs gets a background of his own.
-    background_path=sprites.OCTOPUS_REEF_BACKGROUND["path"],
+    background_path=sprites.KRABS_ENVIRONMENT_BACKGROUND["path"],
     character_paths=(
         sprites.MR_KRABS_FRAME_1["path"],
         sprites.MR_KRABS_FRAME_2["path"],
@@ -142,7 +141,7 @@ MR_KRABS = Habitat(
 PATRICK = Habitat(
     environment="patrick_house",
     name="Patrick",
-    blurb="This starfish has a prickly appetite and muddy tastes.",
+    blurb="Patrick is a starfish! He likes to eat spikey and slimy food while hiding in the rocks.",
     background_path=sprites.PATRICK_HOUSE_BACKGROUND["path"],
     character_paths=(
         sprites.PATRICK_FRAME_1["path"],
@@ -152,15 +151,14 @@ PATRICK = Habitat(
     placements=(
         _placement("SEA_URCHIN", "Patrick likes to eat spikey food.",
                    (620, 420), (720, 400), (790, 460), (860, 440)),
-        # Open patches of sand clear of the rock, chair, lamp, and coral.
-        _placement(
-            "KELP", "Patrick nests his food in a forest of kelp.",
-            (90, 515), (160, 520), (250, 510), (780, 500), (850, 515), (930, 505),
-        ),
-        _placement("ROCKS_WITH_MUD", "Patrick hangs out in the mud.", (530, 400), (900, 380)),
+        # In the open water above the sandy pit, clear of the rock dome.
+        _placement("FISH", "Patrick likes to eat slimy food too.", (550, 120), (680, 90), (820, 150)),
+        # Same spots the old muddy-rocks placement used - open sand clear of
+        # the rock, chair, lamp, and coral.
+        _placement("ROCK", "Patrick hides out among the rocks.", (530, 400), (900, 380)),
     ),
     open_slots=((420, 390), (330, 530), (620, 530)),
-    partial_fit={"ROCK": 0.5, "CLAM": 0.25},
+    partial_fit={"ROCKS_WITH_MUD": 0.5, "CLAM": 0.25},
 )
 
 ALL_HABITATS = (SPONGEBOB, SANDY, SQUIDWARD, PATRICK, MR_KRABS)

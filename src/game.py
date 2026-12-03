@@ -1,5 +1,6 @@
 import pygame
 
+import audio
 import habitats
 from constants import BUTTON_ENTER_EVENT, BUTTON_NEXT_EVENT, BUTTON_PREV_EVENT, FPS, FULLSCREEN_KEY, WINDOW_SIZE
 from flash_pico import flash_scanner
@@ -10,6 +11,7 @@ from leaderboard_scene import LeaderboardScene
 from quiz_scene import QuizScene
 from rfid import RFIDReader
 from scenes import MainMenuScene, Scene
+from welcome_scene import WelcomeScene
 
 
 def main() -> None:
@@ -22,11 +24,21 @@ def main() -> None:
     pygame.display.set_caption("Bob the Builder")
     clock = pygame.time.Clock()
 
+    audio.init()
+    audio.play_music()
+
     rfid_reader = RFIDReader()
 
     scene: Scene
 
     def go_to_menu() -> None:
+        # Every exit back to the menu (startup, quitting a habitat round, or
+        # finishing the leaderboard) plays the welcome sequence again first -
+        # see welcome_scene.py for why it's every run, not just once.
+        nonlocal scene
+        scene = WelcomeScene(go_to_main_menu=go_to_main_menu)
+
+    def go_to_main_menu() -> None:
         nonlocal scene
         scene = MainMenuScene(
             go_to_patrick_house=go_to_patrick_house,

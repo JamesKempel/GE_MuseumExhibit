@@ -5,6 +5,12 @@ SPRITE_DIR = ASSETS_DIR / "rewilding_sprites" / "transparent"
 BACKGROUND_DIR = ASSETS_DIR / "backgrounds"
 MENU_BUTTON_DIR = ASSETS_DIR / "menu_buttons"
 CHARACTER_DIR = ASSETS_DIR / "characters"
+FLOWER_DIR = ASSETS_DIR / "flowers"
+
+FLOWER_ORANGE = {"path": str(FLOWER_DIR / "flower_orange_64px.png")}
+FLOWER_PINK = {"path": str(FLOWER_DIR / "flower_pink_64px.png")}
+FLOWER_PURPLE = {"path": str(FLOWER_DIR / "flower_purple_64px.png")}
+FLOWER_GREEN = {"path": str(FLOWER_DIR / "flower_green_64px.png")}
 
 ACORN = {"path": str(SPRITE_DIR / "acorn_16x16.png")}
 CLAM = {"path": str(SPRITE_DIR / "clam_16x16.png")}
@@ -22,11 +28,13 @@ SUN = {"path": str(SPRITE_DIR / "sun_32x32.png")}
 TREE = {"path": str(SPRITE_DIR / "tree_32x48.png")}
 
 MENU_BACKGROUND = {"path": str(BACKGROUND_DIR / "marker_overlay_check.png")}
-PATRICK_HOUSE_BACKGROUND = {"path": str(BACKGROUND_DIR / "patrick_house_480x270_crisp.png")}
-SPONGEBOB_HOUSE_BACKGROUND = {"path": str(BACKGROUND_DIR / "spongebob_house.png")}
+MENU_BACKGROUND_3PART = {"path": str(BACKGROUND_DIR / "marker_overlay_3part.png")}
+PATRICK_HOUSE_BACKGROUND = {"path": str(BACKGROUND_DIR / "pattrick_no_furniture.png")}
+SPONGEBOB_HOUSE_BACKGROUND = {"path": str(BACKGROUND_DIR / "spongebob_house_shifted.png")}
 SANDY_TREEDOME_BACKGROUND = {"path": str(BACKGROUND_DIR / "underwater_grass_field_480x270.png")}
 SQUIDWARD_HOUSE_BACKGROUND = {"path": str(BACKGROUND_DIR / "squidward_house_480x270_crisp.png")}
 OCTOPUS_REEF_BACKGROUND = {"path": str(BACKGROUND_DIR / "octopus_reef_scene_480x270.png")}
+KRABS_ENVIRONMENT_BACKGROUND = {"path": str(BACKGROUND_DIR / "krabs_environment.png")}
 
 PATRICK_MENU_BUTTON = {"path": str(MENU_BUTTON_DIR / "patrick_landmark_56h.png")}
 SANDY_MENU_BUTTON = {"path": str(MENU_BUTTON_DIR / "sandy_landmark_56h.png")}

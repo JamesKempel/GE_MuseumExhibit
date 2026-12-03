@@ -4,19 +4,45 @@ from typing import Callable
 
 import pygame
 
-from constants import BUTTON_ENTER_EVENT, BUTTON_NEXT_EVENT, BUTTON_PREV_EVENT
+import audio
+from constants import BUTTON_ENTER_EVENT, BUTTON_NEXT_EVENT, BUTTON_PREV_EVENT, WINDOW_SIZE
+from fireworks import Particle, draw_particles, make_particles
 from quiz_questions import QuizQuestion, random_question
+from ui_style import (
+    ACCENT_COLOR,
+    BUBBLE_NEUTRAL_BORDER,
+    BUBBLE_PADDING_X,
+    GOOD_COLOR,
+    REEF_ACCENT_COLOR,
+    SCREEN_BG_COLOR,
+    TEXT_COLOR,
+    WARNING_COLOR,
+    BubblePart,
+    Fonts,
+    draw_background_flowers,
+    draw_bubble_stack,
+    wrap_text,
+)
 
 QUIZ_BASE_BONUS = 4
 QUIZ_TIME_LIMIT_SECONDS = 10.0
 QUIZ_SPEED_BONUS_PER_SECOND = 0.05
 FEEDBACK_SECONDS = 1.5
 START_KEYS = (pygame.K_RETURN, pygame.K_KP_ENTER)
+MAX_BUBBLE_WIDTH = 900
 
-FOCUS_COLOR = (255, 215, 0)
-CORRECT_COLOR = (120, 230, 120)
-WRONG_COLOR = (255, 80, 80)
-TEXT_COLOR = (255, 255, 255)
+# The question needs to clearly outrank the answer options, not just differ
+# from them - bigger (title-sized), bold, and its own color (gold, same
+# emphasis role the rest of the app already uses it for) rather than the
+# plain white every option defaults to.
+QUESTION_COLOR = ACCENT_COLOR
+
+# Where each firework burst launches from (fractions of the window size),
+# spread across the top of the screen above the question card.
+FIREWORK_ORIGINS = [
+    (round(WINDOW_SIZE[0] * frac_x), round(WINDOW_SIZE[1] * frac_y))
+    for frac_x, frac_y in ((0.2, 0.25), (0.5, 0.18), (0.8, 0.25))
+]
 
 
 def compute_bonus(correct: bool, seconds_taken: float) -> int:
@@ -53,8 +79,9 @@ class QuizScene:
         shuffle: bool = True,
         rng: random.Random | None = None,
     ) -> None:
+        self._rng = rng or random.Random()
         base_question = question if question is not None else random_question(habitat_name)
-        self._question = _shuffled(base_question, rng or random.Random()) if shuffle else base_question
+        self._question = _shuffled(base_question, self._rng) if shuffle else base_question
         self._base_score = base_score
         self._go_to_leaderboard = go_to_leaderboard
         self._focused_index = 0
@@ -62,8 +89,10 @@ class QuizScene:
         self._correct = False
         self._final_score = base_score
         self._start_time = time.monotonic()
+        self._elapsed = 0.0
         self._feedback_elapsed = 0.0
-        self._font = pygame.font.SysFont(None, 36)
+        self._fonts = Fonts.create()
+        self._particles: list[Particle] = []
 
     def handle_event(self, event: pygame.event.Event) -> None:
         if self._answered:
@@ -90,35 +119,57 @@ class QuizScene:
         bonus = compute_bonus(self._correct, seconds_taken)
         self._final_score = self._base_score + bonus
         self._answered = True
+        if self._correct:
+            self._particles = make_particles(FIREWORK_ORIGINS, self._rng)
+            audio.play(audio.FIREWORK)
+        audio.play(audio.QUIZ_CORRECT if self._correct else audio.QUIZ_WRONG)
 
     def update(self, dt: float) -> None:
+        self._elapsed += dt
         if not self._answered:
             return
         self._feedback_elapsed += dt
         if self._feedback_elapsed >= FEEDBACK_SECONDS:
             self._go_to_leaderboard(self._final_score)
 
-    def draw(self, surface: pygame.Surface) -> None:
-        surface.fill((15, 30, 55))
-        title = self._font.render(self._question.text, True, TEXT_COLOR)
-        surface.blit(title, title.get_rect(midtop=(surface.get_width() // 2, 40)))
-
-        option_font = pygame.font.SysFont(None, 28)
-        y = 140
+    def _parts(self) -> list[BubblePart]:
+        """Each entry is one bubble: its wrapped text lines, the font and
+        text color to render them in, and the bubble's border color."""
+        max_text_width = MAX_BUBBLE_WIDTH - BUBBLE_PADDING_X * 2
+        parts = [
+            BubblePart(
+                wrap_text(self._fonts.title, self._question.text, max_text_width),
+                self._fonts.title,
+                QUESTION_COLOR,
+                BUBBLE_NEUTRAL_BORDER,
+                bold=True,
+            )
+        ]
         for i, option in enumerate(self._question.options):
+            # Every option shares one color/border except whichever is
+            # focused (or, once answered, correct/wrong) - that's the only
+            # one that should stand out from the rest.
             color = TEXT_COLOR
+            border = BUBBLE_NEUTRAL_BORDER
             if self._answered:
                 if i == self._question.correct_index:
-                    color = CORRECT_COLOR
+                    color = border = GOOD_COLOR
                 elif i == self._focused_index:
-                    color = WRONG_COLOR
+                    color = border = WARNING_COLOR
             elif i == self._focused_index:
-                color = FOCUS_COLOR
-            text = option_font.render(option, True, color)
-            surface.blit(text, text.get_rect(midtop=(surface.get_width() // 2, y)))
-            y += 40
-
+                color = border = REEF_ACCENT_COLOR
+            letter = chr(ord("A") + i)
+            lines = wrap_text(self._fonts.body, f"{letter}) {option}", max_text_width)
+            parts.append(BubblePart(lines, self._fonts.body, color, border))
         if self._answered:
+            feedback_color = GOOD_COLOR if self._correct else WARNING_COLOR
             feedback = "Correct!" if self._correct else "Not quite..."
-            feedback_surface = self._font.render(feedback, True, FOCUS_COLOR)
-            surface.blit(feedback_surface, feedback_surface.get_rect(midtop=(surface.get_width() // 2, y + 20)))
+            parts.append(BubblePart([feedback], self._fonts.title, feedback_color, feedback_color))
+        return parts
+
+    def draw(self, surface: pygame.Surface) -> None:
+        surface.fill(SCREEN_BG_COLOR)
+        draw_background_flowers(surface, self._elapsed)
+        draw_bubble_stack(surface, self._parts(), elapsed=self._elapsed)
+        if self._particles:
+            draw_particles(surface, self._particles, self._feedback_elapsed)

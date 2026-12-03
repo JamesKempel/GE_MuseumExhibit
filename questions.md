@@ -6,11 +6,13 @@ What does Patrick like to eat?
 
 Sea Urchins 
 
-Fish 
+Jellyfish 
 
 Shrimp 
 
 Rocks 
+
+(Fish was swapped out for Jellyfish here - Patrick's habitat was revised to include fish as something he actually eats, so it can't also be a wrong answer in this question.)
 
 What environment does Patrick like to live in? 
 
@@ -22,15 +24,19 @@ Underwater Volcano
 
 Pineapple  
 
-Why does Patrick like kelp in his environment? 
+(Patrick's habitat was revised to drop mud/kelp in favor of rocks and fish - this question's correct answer (Mud) no longer matches and needs a decision: still flagged, not changed.)
 
-Sea urchins eat kelp and Patrick eats sea urchins 
+Why does Patrick like fish in his environment? 
 
-Patrick likes to use the kelp as a blanket when he is cold 
+Fish are a slimy snack for Patrick to eat 
 
-Kelp attracts fish for Patrick to play with 
+Patrick uses fish as a soft pillow 
 
-Patrick likes to play in the kelp 
+Fish help Patrick clean his rock 
+
+Patrick is too scared of fish to come out 
+
+(Replaces the old kelp question - Patrick's habitat no longer includes kelp.)
 
  
 
@@ -62,7 +68,7 @@ SpongeBob throws the rocks at predators and uses the shells as a shield
 
 Mr. Krabs 
 
-What does Krabs like to eat? 
+What does Mr. Krabs like to eat? 
 
 Fish 
 
@@ -76,33 +82,35 @@ Jellyfish
 
 Why does Mr. Krabs like clams? 
 
-Because crabs eats clams 
+Crabs eat clams for food 
 
 Clams eat crabs 
 
-Because clams eat fish and crabs doesn’t like fish 
+Clams only eat fish 
 
-Because clams don’t interact with crabs 
+Clams stay far away from crabs 
 
-Why does mud do for krabs? 
+(Reworded for readability - 9-11 year olds found "crabs eats clams" and the double-negative distractors hard to parse. Same correct answer and meaning, simpler sentences.)
 
-Because mud is comfy for crabs 
+Why does Mr. Krabs like mud? 
 
-Because mud has a lot of bugs 
+Mud is a comfy place for crabs to rest 
 
-Because mud isn’t normally in his home 
+Mud is full of bugs to eat 
 
-Because mud makes him a lot of money 
+Mud is somewhere crabs avoid 
 
-Why does krabs like fish 
+Mud helps crabs make money 
 
-Crabs eats fish 
+Why does Mr. Krabs like fish? 
 
-Fish clean environment for the crabs 
+Crabs eat fish 
+
+Fish help keep the water clean for crabs 
 
 Fish eat crabs 
 
-Crabs don’t need fish 
+Crabs can live just fine without fish 
 
  
 

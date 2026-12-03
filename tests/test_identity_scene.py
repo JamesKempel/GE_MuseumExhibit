@@ -5,12 +5,13 @@ pygame.display.set_mode((1, 1))
 
 from avatars import AvatarStyle
 from constants import BUTTON_ENTER_EVENT
-from identity_scene import IdentityScene
+from identity_scene import MIN_READ_SECONDS, IdentityScene
 
 
 def test_enter_calls_go_to_habitat_with_the_generated_identity():
     calls = []
     scene = IdentityScene(go_to_habitat=lambda name, avatar: calls.append((name, avatar)))
+    scene.update(MIN_READ_SECONDS + 1.0)
     scene.handle_event(pygame.event.Event(BUTTON_ENTER_EVENT))
     assert len(calls) == 1
     name, avatar = calls[0]
