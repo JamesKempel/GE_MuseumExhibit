@@ -282,9 +282,9 @@ class HabitatScene:
         if self._round.is_playing:
             draw_hud(surface, self._fonts, self._round, self._patty, self._elapsed)
         elif stage in (Stage.INTRO_1, Stage.INTRO_2):
-            draw_intro(surface, self._fonts, self._round, self.read_seconds_left)
+            draw_intro(surface, self._fonts, self._round, self.read_seconds_left, self._elapsed)
         elif stage == Stage.RESULTS:
-            draw_results(surface, self._fonts, self._round, self.read_seconds_left)
+            draw_results(surface, self._fonts, self._round, self.read_seconds_left, self._elapsed)
 
         self._reset_button.draw(surface)
         self._flying_patties.draw(surface, self._patty, self._elapsed)

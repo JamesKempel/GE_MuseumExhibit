@@ -1,4 +1,3 @@
-import math
 from typing import Callable
 
 import pygame
@@ -6,7 +5,8 @@ import pygame
 from avatars import AvatarStyle, draw_avatar_surface, random_avatar_style
 from constants import BUTTON_ENTER_EVENT, WINDOW_SIZE
 from name_generator import random_display_name
-from ui_style import ACCENT_COLOR, MUTED_TEXT_COLOR, TEXT_COLOR, Fonts, draw_card
+from press_prompt import draw_press_prompt
+from ui_style import ACCENT_COLOR, SCREEN_BG_COLOR, TEXT_COLOR, Fonts, draw_card
 
 START_KEYS = (pygame.K_RETURN, pygame.K_KP_ENTER)
 CARD_WIDTH = 700
@@ -43,17 +43,8 @@ class IdentityScene:
         self._elapsed += dt
 
     def draw(self, surface: pygame.Surface) -> None:
-        surface.fill((20, 40, 70))
-        read_seconds_left = self._read_seconds_left
-        if read_seconds_left > 0:
-            prompt = (self._fonts.small, f"Get ready... {math.ceil(read_seconds_left)}", MUTED_TEXT_COLOR)
-        else:
-            prompt = (self._fonts.small, "Press Enter or the button to continue", ACCENT_COLOR)
-        label = [
-            (self._fonts.title, f"You are: {self._name}!", TEXT_COLOR),
-            (self._fonts.small, "", TEXT_COLOR),
-            prompt,
-        ]
+        surface.fill(SCREEN_BG_COLOR)
+        label = [(self._fonts.title, f"You are: {self._name}!", TEXT_COLOR)]
         card_rect = draw_card(
             surface, label, CARD_WIDTH, ACCENT_COLOR, scrim=False,
             center=(WINDOW_SIZE[0] // 2, WINDOW_SIZE[1] // 2 + 20),
@@ -63,3 +54,7 @@ class IdentityScene:
         # its bottom half cover the name text inside.
         avatar_rect = self._avatar_surface.get_rect(midbottom=(card_rect.centerx, card_rect.top + 20))
         surface.blit(self._avatar_surface, avatar_rect)
+        draw_press_prompt(
+            surface, self._fonts, "continue", (card_rect.centerx, card_rect.bottom + 20),
+            self._elapsed, self._read_seconds_left,
+        )

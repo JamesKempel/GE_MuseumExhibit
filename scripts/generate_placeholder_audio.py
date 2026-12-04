@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """One-time dev utility: synthesizes short placeholder WAV files for every
-sound effect and a loopable background music bed, using only the stdlib
+sound effect, using only the stdlib
 (wave + math - no numpy, no external audio tools). These are deliberately
-simple beeps/tones, not real music or sound design - swap the files in
+simple beeps/tones, not real sound design - swap the files in
 src/sprites/files/audio/ for real audio whenever it's ready; nothing else
 in the game needs to change, since audio.py just loads whatever's there.
 
@@ -100,11 +100,6 @@ def main() -> None:
     # Tiny, neutral blips for menu navigation.
     _save("menu_move.wav", _tone(440.0, 0.05, volume=0.3))
     _save("menu_select.wav", _concat(_tone(440.0, 0.06, volume=0.35), _tone(660.0, 0.08, volume=0.35)))
-
-    # A soft, slow major-chord pad, long enough to loop without feeling too
-    # repetitive, with a gentle fade already baked into each note so the
-    # loop point doesn't pop.
-    _save("background_music.wav", _chord((261.63, 329.63, 392.0), 4.0, volume=0.2))
 
 
 if __name__ == "__main__":

@@ -35,7 +35,13 @@ Convenience launcher scripts that do the same thing are in `scripts/`:
 - Windows: double-click `scripts/run.bat`, or run it from a terminal
 - macOS/Linux: `scripts/run.sh` (or `bash scripts/run.sh`)
 
-**F11** toggles fullscreen. **Esc**, or the on-screen "Menu" button, exits a habitat round back to the main menu at any time.
+The game starts fullscreen and is locked there: **Esc** is the only way out of fullscreen (it leaves the game in a normal window; the F11 toggle is gone). Once windowed, **Esc**, or the on-screen "Menu" button, exits a habitat round back to the main menu.
+
+**Touch is disabled while the game runs.** In-app, touches never click anything, on every platform. On Windows the game also tries to switch the touch-screen device off at the OS level and back on at exit - that only works when the game is started as administrator (right-click the terminal or `scripts/run.bat` > Run as administrator); otherwise it logs a warning and relies on the in-app blocking. If the game is killed hard and touch stays off, re-enable it from an admin PowerShell:
+
+```powershell
+Get-PnpDevice -Class HIDClass | Where-Object { $_.FriendlyName -like '*touch screen*' } | Enable-PnpDevice -Confirm:$false
+```
 
 ## Running the tests
 

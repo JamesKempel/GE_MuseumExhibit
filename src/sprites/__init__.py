@@ -6,6 +6,7 @@ BACKGROUND_DIR = ASSETS_DIR / "backgrounds"
 MENU_BUTTON_DIR = ASSETS_DIR / "menu_buttons"
 CHARACTER_DIR = ASSETS_DIR / "characters"
 FLOWER_DIR = ASSETS_DIR / "flowers"
+VIDEO_DIR = ASSETS_DIR / "video"
 
 FLOWER_ORANGE = {"path": str(FLOWER_DIR / "flower_orange_64px.png")}
 FLOWER_PINK = {"path": str(FLOWER_DIR / "flower_pink_64px.png")}

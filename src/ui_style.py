@@ -25,9 +25,9 @@ PANEL_NOTCH = 4  # size of the stepped (cut) corners
 PANEL_SHADOW_OFFSET = 4
 
 # Flat full-screen background for text-forward screens without their own
-# background art (quiz, leaderboard) - a deep reef teal, opaque so a card
+# background art (quiz, leaderboard) - a bright Bikini Bottom sky blue, opaque so a card
 # still reads as a layer in front of it.
-SCREEN_BG_COLOR = (10, 82, 92)
+SCREEN_BG_COLOR = (92, 196, 240)
 
 # Coral-reef orange used by those same screens (quiz, leaderboard) for
 # whatever should stand out - the focused answer, your row, a card border -
@@ -179,8 +179,7 @@ def draw_card(
 # of text gets its own bubble instead of sharing one big panel, a nod to
 # being underwater.
 
-BUBBLE_FILL_COLOR = (20, 130, 142, 215)
-BUBBLE_HIGHLIGHT_COLOR = (255, 255, 255, 50)
+BUBBLE_FILL_COLOR = (24, 110, 185)  # opaque, so the flowers behind never show through
 BUBBLE_NEUTRAL_BORDER = (190, 230, 230)
 BUBBLE_MAX_RADIUS = 30
 BUBBLE_PADDING_X = 22
@@ -215,16 +214,13 @@ def render_pixel_text(
 
 
 def draw_bubble(surface: pygame.Surface, rect: pygame.Rect, border_color: tuple[int, int, int]) -> None:
-    """A soft rounded bubble chip: translucent fill, colored border, and a
-    small glossy highlight - instead of the chunky notched panel above."""
+    """A soft rounded bubble chip: flat solid fill and a colored border -
+    instead of the chunky notched panel above."""
     radius = min(rect.height // 2, BUBBLE_MAX_RADIUS)
     layer = pygame.Surface(rect.size, pygame.SRCALPHA)
     local = pygame.Rect(0, 0, *rect.size)
     pygame.draw.rect(layer, BUBBLE_FILL_COLOR, local, border_radius=radius)
     pygame.draw.rect(layer, border_color, local, width=3, border_radius=radius)
-    highlight = pygame.Rect(0, 0, rect.width // 3, max(6, rect.height // 3))
-    highlight.topleft = (rect.width // 6, rect.height // 8)
-    pygame.draw.ellipse(layer, BUBBLE_HIGHLIGHT_COLOR, highlight)
     surface.blit(layer, rect.topleft)
 
 
@@ -290,7 +286,7 @@ def draw_bubble_stack(
 # bare.
 
 FLOWER_ALPHA = 150
-FLOWER_DISPLAY_HEIGHT = 52
+FLOWER_DISPLAY_HEIGHT = 72
 FLOWER_SWAY_AMPLITUDE = 4  # pixels
 FLOWER_SWAY_HZ = 0.35
 FLOWER_SWAY_PHASE_STEP = 1.3  # radians - staggers each flower so they don't sway in lockstep
@@ -300,9 +296,14 @@ FLOWER_PATHS = (
     sprites.FLOWER_PURPLE["path"],
     sprites.FLOWER_GREEN["path"],
 )
-# Tucked into the 4 corners, clear of the centered content every screen
-# that uses these actually has.
-BACKGROUND_FLOWER_SPOTS = ((70, 55), (890, 55), (70, 485), (890, 485))
+# Ringed around the edges (corners, top/bottom, mid-sides), clear of the
+# centered content every screen that uses these actually has. The 4 sprites
+# are cycled across the spots.
+BACKGROUND_FLOWER_SPOTS = (
+    (80, 65), (250, 42), (710, 42), (880, 65),
+    (45, 270), (915, 270),
+    (80, 475), (250, 498), (710, 498), (880, 475),
+)
 
 _background_flower_cache: list[pygame.Surface] | None = None
 
@@ -325,11 +326,13 @@ def _background_flower_images() -> list[pygame.Surface]:
 
 
 def draw_background_flowers(surface: pygame.Surface, elapsed: float = 0.0) -> None:
-    """4 flower sprites in the corners - call right after filling the
+    """Flower sprites ringed around the screen edges - call right after filling the
     background, before any card/bubble/portrait, so they always sit behind
     the actual content. `elapsed` (seconds since the caller's own clock
     started, 0 for no animation) gives each flower a gentle, staggered sway."""
-    for i, (center, image) in enumerate(zip(BACKGROUND_FLOWER_SPOTS, _background_flower_images())):
+    images = _background_flower_images()
+    for i, center in enumerate(BACKGROUND_FLOWER_SPOTS):
+        image = images[i % len(images)]
         sway = round(
             FLOWER_SWAY_AMPLITUDE * math.sin(elapsed * FLOWER_SWAY_HZ * 2 * math.pi + i * FLOWER_SWAY_PHASE_STEP)
         )

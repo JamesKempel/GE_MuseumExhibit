@@ -2,7 +2,7 @@ import pygame
 
 import audio
 import habitats
-from constants import BUTTON_ENTER_EVENT, BUTTON_NEXT_EVENT, BUTTON_PREV_EVENT, FPS, FULLSCREEN_KEY, WINDOW_SIZE
+from constants import BUTTON_ENTER_EVENT, BUTTON_NEXT_EVENT, BUTTON_PREV_EVENT, FPS, WINDOW_SIZE
 from flash_pico import flash_scanner
 from habitat_scene import HabitatScene
 from habitats import Habitat
@@ -11,21 +11,27 @@ from leaderboard_scene import LeaderboardScene
 from quiz_scene import QuizScene
 from rfid import RFIDReader
 from scenes import MainMenuScene, Scene
+from title_scene import TitleScene
+from touch_lock import WindowsTouchScreenLock, is_touch_event, stop_touch_mouse_emulation
 from welcome_scene import WelcomeScene
 
 
 def main() -> None:
     flash_scanner()
 
+    stop_touch_mouse_emulation()  # must be set before pygame.init()
     pygame.init()
+    touch_lock = WindowsTouchScreenLock()
+    touch_lock.disable()  # re-enabled automatically on exit; no-op off Windows
+    # Starts fullscreen and stays that way: Esc is the only way out (below).
     # SCALED keeps the logical WINDOW_SIZE and stretches it (letterboxed) to fit
     # the display, remapping mouse coordinates so scenes need no changes.
-    screen = pygame.display.set_mode(WINDOW_SIZE, pygame.SCALED | pygame.RESIZABLE)
+    screen = pygame.display.set_mode(WINDOW_SIZE, pygame.FULLSCREEN | pygame.SCALED | pygame.RESIZABLE)
+    is_fullscreen = True
     pygame.display.set_caption("Bob the Builder")
     clock = pygame.time.Clock()
 
     audio.init()
-    audio.play_music()
 
     rfid_reader = RFIDReader()
 
@@ -33,8 +39,13 @@ def main() -> None:
 
     def go_to_menu() -> None:
         # Every exit back to the menu (startup, quitting a habitat round, or
-        # finishing the leaderboard) plays the welcome sequence again first -
-        # see welcome_scene.py for why it's every run, not just once.
+        # finishing the leaderboard) rests on the passive start page; pressing
+        # play there runs the intro video, then the menu - see welcome_scene.py
+        # for why the intro plays every run, not just once.
+        nonlocal scene
+        scene = TitleScene(start_game=go_to_intro)
+
+    def go_to_intro() -> None:
         nonlocal scene
         scene = WelcomeScene(go_to_main_menu=go_to_main_menu)
 
@@ -114,10 +125,16 @@ def main() -> None:
         for _ in range(rfid_reader.poll_enter_presses()):
             pygame.event.post(pygame.event.Event(BUTTON_ENTER_EVENT))
         for event in pygame.event.get():
+            if is_touch_event(event):
+                continue
             if event.type == pygame.QUIT:
                 running = False
-            elif event.type == pygame.KEYDOWN and event.key == FULLSCREEN_KEY:
+            elif is_fullscreen and event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
+                # Esc releases the fullscreen lock (it's swallowed here, so it
+                # doesn't also leave the habitat round); once windowed, Esc
+                # goes back to its normal job.
                 pygame.display.toggle_fullscreen()
+                is_fullscreen = False
             else:
                 scene.handle_event(event)
 
@@ -126,6 +143,7 @@ def main() -> None:
         pygame.display.flip()
 
     rfid_reader.stop()
+    touch_lock.restore()
     pygame.quit()
 
 

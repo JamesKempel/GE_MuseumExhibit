@@ -7,6 +7,7 @@ import pygame
 
 from habitat_round import COMBINATION_SIZE, HabitatRound, Hint
 from krabby_patty import draw_patty_stack
+from press_prompt import draw_press_prompt
 from ui_style import (
     ACCENT_COLOR,
     GOOD_COLOR,
@@ -33,7 +34,7 @@ HIGHLIGHT_PULSE_HZ = 2.0
 
 # ---------- HUD ----------
 
-START_PROMPT = "Press Enter or the button to start"
+PROMPT_GAP = 18  # between a card and the press prompt under it
 
 
 def _patty_word(count: int) -> str:
@@ -110,16 +111,12 @@ def _phase_2_instructions(round_: HabitatRound) -> str:
     )
 
 
-def _start_prompt_line(fonts: Fonts, read_seconds_left: float) -> tuple[pygame.font.Font, str, tuple[int, int, int]]:
-    """While the reading pause is still running, show a countdown instead of
-    the prompt, so Enter/the button can't skip past the text unread."""
-    if read_seconds_left > 0:
-        return (fonts.body, f"Get ready... {math.ceil(read_seconds_left)}", MUTED_TEXT_COLOR)
-    return (fonts.body, START_PROMPT, ACCENT_COLOR)
-
-
 def draw_intro(
-    surface: pygame.Surface, fonts: Fonts, round_: HabitatRound, read_seconds_left: float = 0.0
+    surface: pygame.Surface,
+    fonts: Fonts,
+    round_: HabitatRound,
+    read_seconds_left: float = 0.0,
+    elapsed: float = 0.0,
 ) -> None:
     habitat = round_.habitat
     width = 700
@@ -136,10 +133,11 @@ def draw_intro(
         *_wrapped(fonts.body, habitat.blurb, text_width, TEXT_COLOR),
         (fonts.small, "", TEXT_COLOR),
         *_wrapped(fonts.body, instructions, text_width, TEXT_COLOR),
-        (fonts.small, "", TEXT_COLOR),
-        _start_prompt_line(fonts, read_seconds_left),
     ]
-    _card(surface, lines, width, border)
+    card = _card(surface, lines, width, border)
+    draw_press_prompt(
+        surface, fonts, "start", (card.centerx, card.bottom + PROMPT_GAP), elapsed, read_seconds_left
+    )
 
 
 # ---------- Phase 2 ----------
@@ -185,7 +183,11 @@ def draw_hint_panel(
 # ---------- Results ----------
 
 def draw_results(
-    surface: pygame.Surface, fonts: Fonts, round_: HabitatRound, read_seconds_left: float = 0.0
+    surface: pygame.Surface,
+    fonts: Fonts,
+    round_: HabitatRound,
+    read_seconds_left: float = 0.0,
+    elapsed: float = 0.0,
 ) -> None:
     if round_.perfect_first_try:
         heading, border = "Perfect habitat on the first try!", GOOD_COLOR
@@ -197,13 +199,12 @@ def draw_results(
     for entry in round_.ledger:
         color = TEXT_COLOR if entry.patties else MUTED_TEXT_COLOR
         lines.append((fonts.small, f"Phase {entry.phase} - {entry.label}: +{entry.patties}", color))
-    if read_seconds_left > 0:
-        next_step = (fonts.small, f"Get ready... {math.ceil(read_seconds_left)}", MUTED_TEXT_COLOR)
-    else:
-        next_step = (fonts.small, "Press Enter or the button to go back to the menu", MUTED_TEXT_COLOR)
     lines += [
         (fonts.small, "", TEXT_COLOR),
         *_wrapped(fonts.title, f"Total: {round_.score} {_patty_word(round_.score)}", 700 - PANEL_PADDING * 2, ACCENT_COLOR),
-        next_step,
     ]
-    _card(surface, lines, 700, border)
+    card = _card(surface, lines, 700, border)
+    draw_press_prompt(
+        surface, fonts, "go back to the menu", (card.centerx, card.bottom + PROMPT_GAP),
+        elapsed, read_seconds_left,
+    )

@@ -1,8 +1,10 @@
-"""Sound effects and background music. The files in sprites.AUDIO_DIR are
-placeholder tones (see scripts/generate_placeholder_audio.py), not real
-sound design - replace them whenever real audio is ready; nothing else in
-the game needs to change, since everything here just loads whatever file is
-at each of these paths.
+"""Sound effects and background music. The sound effects in
+sprites.AUDIO_DIR are placeholder tones (see
+scripts/generate_placeholder_audio.py), not real sound design - replace them
+whenever real audio is ready; nothing else in the game needs to change, since
+everything here just loads whatever file is at each of these paths. The
+background music is a real track (background_music.mp3), played on the start
+page and during the quiz question.
 
 The exhibit kiosk may have no audio device attached, and tests run under
 SDL_VIDEODRIVER=dummy with no real sound hardware either, so every function
@@ -22,7 +24,7 @@ QUIZ_WRONG = str(AUDIO_DIR / "quiz_wrong.wav")
 FIREWORK = str(AUDIO_DIR / "firework.wav")
 MENU_MOVE = str(AUDIO_DIR / "menu_move.wav")
 MENU_SELECT = str(AUDIO_DIR / "menu_select.wav")
-BACKGROUND_MUSIC = str(AUDIO_DIR / "background_music.wav")
+BACKGROUND_MUSIC = str(AUDIO_DIR / "background_music.mp3")
 
 SFX_VOLUME = 0.6
 MUSIC_VOLUME = 0.4
@@ -80,3 +82,4 @@ def play_music(path: str = BACKGROUND_MUSIC, loops: int = -1) -> None:
 def stop_music() -> None:
     if _enabled:
         pygame.mixer.music.stop()
+

@@ -10,4 +10,5 @@ dependencies = [
     "pygame>=2.6.1",
     "pyserial>=3.5",
     "mpremote>=1.29.0",
+    "av>=19.0.2",
 ]

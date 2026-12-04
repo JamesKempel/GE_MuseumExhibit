@@ -88,6 +88,7 @@ class QuizScene:
         self._answered = False
         self._correct = False
         self._final_score = base_score
+        audio.play_music()  # plays for the whole question, stops on the way out
         self._start_time = time.monotonic()
         self._elapsed = 0.0
         self._feedback_elapsed = 0.0
@@ -130,6 +131,7 @@ class QuizScene:
             return
         self._feedback_elapsed += dt
         if self._feedback_elapsed >= FEEDBACK_SECONDS:
+            audio.stop_music()
             self._go_to_leaderboard(self._final_score)
 
     def _parts(self) -> list[BubblePart]:
