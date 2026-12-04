@@ -31,6 +31,7 @@ MUSIC_VOLUME = 0.4
 
 _enabled = False
 _sounds: dict[str, pygame.mixer.Sound] = {}
+_current_music: str | None = None
 
 
 def init() -> None:
@@ -68,10 +69,16 @@ def play(path: str) -> None:
 
 def play_music(path: str = BACKGROUND_MUSIC, loops: int = -1) -> None:
     """Starts looping background music. loops=-1 repeats forever, matching
-    pygame.mixer.music's own convention."""
+    pygame.mixer.music's own convention. If this same track is already
+    playing it's left alone, so music carries across scenes (quiz ->
+    leaderboard -> start page) without restarting at each one."""
+    global _current_music
     if not _enabled:
         return
+    if _current_music == path and pygame.mixer.music.get_busy():
+        return
     try:
+        _current_music = path
         pygame.mixer.music.load(path)
         pygame.mixer.music.set_volume(MUSIC_VOLUME)
         pygame.mixer.music.play(loops=loops)
@@ -80,6 +87,8 @@ def play_music(path: str = BACKGROUND_MUSIC, loops: int = -1) -> None:
 
 
 def stop_music() -> None:
+    global _current_music
+    _current_music = None
     if _enabled:
         pygame.mixer.music.stop()
 

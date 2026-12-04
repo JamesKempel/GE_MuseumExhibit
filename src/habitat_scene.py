@@ -9,7 +9,7 @@ from habitat_overlays import draw_highlight, draw_hint_panel, draw_hud, draw_int
 from habitat_round import HabitatRound, Piece, ScanOutcome, ScoreEntry, Stage, rules_for, statue_patties
 from habitats import Habitat
 from images import load_fitted_image, load_scaled_image
-from krabby_patty import make_patty_surface
+from krabby_patty import PATTY_SIZE, STACK_LEFT, STACK_TOP, make_patty_surface
 from reset_button import ResetButton
 from rfid import RFIDReader
 from statues import STATUES
@@ -35,8 +35,8 @@ HINT_CYCLE_SECONDS = 5.0
 HINT_PREV_KEYS = (pygame.K_LEFT, pygame.K_UP)
 HINT_NEXT_KEYS = (pygame.K_RIGHT, pygame.K_DOWN)
 
-# Where the physical LCD sits in the exhibit layout - flying patties animate here.
-LCD_TARGET_POSITION = (WINDOW_SIZE[0] // 2, 40)
+# Earned patties fly to the top-left patty stack (the first slot's center).
+PATTY_TARGET_POSITION = (STACK_LEFT + PATTY_SIZE[0] // 2, STACK_TOP + PATTY_SIZE[1] // 2)
 
 # Bigger than images.SCALE's default (2x) so scanned statues read more
 # clearly on the kiosk screen from a distance - checked against every
@@ -260,7 +260,7 @@ class HabitatScene:
         else:
             slot = next(i for i, p in enumerate(self._round.pieces) if p.statue == piece.statue)
             start = self._habitat.open_slots[slot]
-        self._flying_patties.spawn(start, LCD_TARGET_POSITION, count, self._elapsed)
+        self._flying_patties.spawn(start, PATTY_TARGET_POSITION, count, self._elapsed)
 
     # ---------- Draw ----------
 

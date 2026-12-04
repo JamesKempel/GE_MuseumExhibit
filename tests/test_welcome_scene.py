@@ -4,7 +4,7 @@ pygame.init()
 pygame.display.set_mode((1, 1))
 
 from constants import BUTTON_ENTER_EVENT
-from welcome_scene import INTRO_VIDEO_PATH, WelcomeScene
+from welcome_scene import CONTINUE_AFTER_SECONDS, INTRO_VIDEO_PATH, WelcomeScene
 
 FRAME_DT = 1 / 30
 MISSING_VIDEO = "/nonexistent/intro.mp4"
@@ -23,16 +23,41 @@ def test_enter_does_not_skip_the_intro():
     assert calls == []
 
 
-def test_the_video_plays_to_the_end_then_goes_to_the_main_menu():
-    calls = []
-    scene = WelcomeScene(go_to_main_menu=lambda: calls.append(True))
+def _play_to_the_end(scene: WelcomeScene) -> None:
     surface = pygame.Surface((960, 540))
     for _ in range(30 * 40):  # well past the ~24s video
-        if calls:
-            break
         scene.update(FRAME_DT)
         scene.draw(surface)
+        if scene._ended_at is not None:
+            return
+    raise AssertionError("video never ended")
+
+
+def test_the_video_does_not_move_on_by_itself_when_it_ends():
+    calls = []
+    scene = WelcomeScene(go_to_main_menu=lambda: calls.append(True))
+    _play_to_the_end(scene)
+    for _ in range(300):
+        scene.update(FRAME_DT)
+        scene.draw(pygame.Surface((960, 540)))
+    assert calls == []
+
+
+def test_press_after_the_end_goes_to_the_main_menu():
+    calls = []
+    scene = WelcomeScene(go_to_main_menu=lambda: calls.append(True))
+    _play_to_the_end(scene)
+    scene.update(CONTINUE_AFTER_SECONDS + 0.1)
+    _press_enter(scene)
     assert calls == [True]
+
+
+def test_press_right_as_the_video_ends_is_ignored():
+    calls = []
+    scene = WelcomeScene(go_to_main_menu=lambda: calls.append(True))
+    _play_to_the_end(scene)
+    _press_enter(scene)
+    assert calls == []
 
 
 def test_draw_shows_a_video_frame():

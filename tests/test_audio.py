@@ -46,3 +46,13 @@ if __name__ == "__main__":
     test_init_then_play_and_stop_music_does_not_raise()
     test_play_missing_file_does_not_raise()
     print("OK")
+
+
+def test_play_music_again_does_not_restart_a_track_already_playing():
+    audio.init()
+    audio.play_music()
+    pygame.mixer.music.set_pos(3.0)
+    position_before = pygame.mixer.music.get_pos()
+    audio.play_music()
+    assert pygame.mixer.music.get_pos() >= position_before
+    audio.stop_music()

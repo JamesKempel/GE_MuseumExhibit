@@ -8,7 +8,7 @@ import math
 import leaderboard_db
 from avatars import AvatarStyle, draw_avatar_surface
 from constants import BUTTON_ENTER_EVENT
-from ui_style import REEF_ACCENT_COLOR, SCREEN_BG_COLOR, TEXT_COLOR, Fonts, draw_card
+from ui_style import REEF_ACCENT_COLOR, SCREEN_BG_COLOR, TEXT_COLOR, Fonts, draw_background_flowers, draw_card
 
 AUTO_RETURN_SECONDS = 20.0
 TOP_N = 10
@@ -74,6 +74,7 @@ class LeaderboardScene:
 
     def draw(self, surface: pygame.Surface) -> None:
         surface.fill(SCREEN_BG_COLOR)
+        draw_background_flowers(surface, self._elapsed)
 
         lines = [(self._fonts.title, "Leaderboard", TITLE_COLOR), (self._fonts.small, "", TEXT_COLOR)]
         me_line_index: int | None = None

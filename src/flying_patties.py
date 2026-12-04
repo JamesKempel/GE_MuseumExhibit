@@ -1,6 +1,6 @@
 """Flying Krabby Patty icons that animate from a scored statue's on-screen
-position to the physical LCD's spot (top-middle of the window), spawned
-each time a scan earns points."""
+position to the patty stack in the top-left corner, spawned each time a
+scan earns points."""
 
 from dataclasses import dataclass
 

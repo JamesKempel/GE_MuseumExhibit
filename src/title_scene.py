@@ -29,6 +29,10 @@ TITLE_TOP = 38
 TITLE_SCALE = 1.6  # of the title font, via a crisp pixel scale
 TITLE_SHADOW_OFFSET = 5
 TITLE_SHADOW_COLOR = (14, 30, 58)
+TITLE_OUTLINE_OFFSET = 2  # thin navy outline all around every glyph, for
+# contrast against the light sky background and the flowers drifting
+# behind it - the one-sided drop shadow above left the top/left edges of
+# each gold glyph with nothing dark behind them
 
 PORTRAIT_PATH = str(sprites.CHARACTER_DIR / "intro_sponge.png")
 PORTRAIT_HEIGHT = 300
@@ -55,15 +59,26 @@ class TitleScene:
         audio.play_music()  # the start page's theme; stops when the intro video starts
 
     def _render_title(self) -> pygame.Surface:
-        """Gold title over a hard navy drop shadow, scaled up crisply."""
+        """Gold title over a hard navy drop shadow, scaled up crisply - plus
+        a thin outline all around every glyph (not just the one-sided drop
+        shadow) so it stays legible against the light background."""
         font = self._fonts.title
         text = font.render(TITLE, False, ACCENT_COLOR)
         shadow = font.render(TITLE, False, TITLE_SHADOW_COLOR)
+        pad = TITLE_OUTLINE_OFFSET
         layer = pygame.Surface(
-            (text.get_width() + TITLE_SHADOW_OFFSET, text.get_height() + TITLE_SHADOW_OFFSET), pygame.SRCALPHA
+            (
+                text.get_width() + pad * 2 + TITLE_SHADOW_OFFSET,
+                text.get_height() + pad * 2 + TITLE_SHADOW_OFFSET,
+            ),
+            pygame.SRCALPHA,
         )
-        layer.blit(shadow, (TITLE_SHADOW_OFFSET, TITLE_SHADOW_OFFSET))
-        layer.blit(text, (0, 0))
+        for dx in (-pad, 0, pad):
+            for dy in (-pad, 0, pad):
+                if dx or dy:
+                    layer.blit(shadow, (pad + dx, pad + dy))
+        layer.blit(shadow, (pad + TITLE_SHADOW_OFFSET, pad + TITLE_SHADOW_OFFSET))
+        layer.blit(text, (pad, pad))
         size = (round(layer.get_width() * TITLE_SCALE), round(layer.get_height() * TITLE_SCALE))
         return pygame.transform.scale(layer, size)
 
