@@ -11,3 +11,6 @@ wheels/
 
 # Runtime data (not source)
 src/leaderboard.db
+
+# Local git worktrees (see superpowers:using-git-worktrees)
+.worktrees/
