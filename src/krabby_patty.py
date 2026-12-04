@@ -6,7 +6,9 @@ import pygame
 PATTY_SIZE = (64, 40)
 STACK_STEP = 34  # vertical distance between patties - they overlap slightly
 STACK_LEFT = 20
-STACK_BOTTOM = 524
+# Top of the first patty - below the Menu button and the countdown that sits
+# above the stack.
+STACK_TOP = 92
 BLINK_SECONDS = 1.0  # the top patty blinks during its last second
 BLINK_HZ = 6
 
@@ -49,15 +51,16 @@ def draw_patty_stack(
     seconds_until_next_loss: float,
     elapsed: float,
 ) -> pygame.Rect:
-    """Draw `count` patties stacked up from the bottom-left corner. Returns
-    the rect of the top slot so labels can sit above it."""
+    """Draw `count` patties in a column hanging down from the top-left
+    corner; the patty at the far (bottom) end is the next one to be lost.
+    Returns the rect of the first slot so labels can sit above it."""
     blinking = seconds_until_next_loss <= BLINK_SECONDS
     blink_off = blinking and int(elapsed * BLINK_HZ * 2) % 2 == 1
-    top = pygame.Rect(STACK_LEFT, STACK_BOTTOM - PATTY_SIZE[1], *PATTY_SIZE)
-    for i in range(count):
-        rect = pygame.Rect(STACK_LEFT, STACK_BOTTOM - PATTY_SIZE[1] - i * STACK_STEP, *PATTY_SIZE)
-        top = rect
-        is_top = i == count - 1
-        if not (is_top and blink_off):
-            surface.blit(patty, rect)
-    return top
+    first = pygame.Rect(STACK_LEFT, STACK_TOP, *PATTY_SIZE)
+    # Painted far end first so each patty overlaps the one below it, like a
+    # real stack seen from the front.
+    for i in reversed(range(count)):
+        is_next_lost = i == count - 1
+        if not (is_next_lost and blink_off):
+            surface.blit(patty, first.move(0, i * STACK_STEP))
+    return first
